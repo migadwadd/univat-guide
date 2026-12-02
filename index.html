@@ -40,6 +40,19 @@ main{max-width:850px;margin:auto;padding:20px 14px 60px}.hero{background:linear-
 #inspection .secHead h2{font-size:17px;margin-top:8px}
 #inspection .body{padding:8px 18px 18px}
 @media(max-width:520px){.journeyNav{padding:14px;border-radius:17px}.journeyGrid{grid-template-columns:1fr}.journeyGrid a{padding:11px}.journey-section>.secHead{padding:17px 16px 12px}.journey-section h2{font-size:20px}.journey-section .body{padding:15px 16px 18px}.hero{padding:20px 17px}}
+
+/* Subtle scroll reveal */
+@media (prefers-reduced-motion: no-preference){
+  .reveal-on-scroll{opacity:0;transform:translate3d(0,24px,0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+  .reveal-on-scroll.reveal-left{transform:translate3d(-24px,0,0)}
+  .reveal-on-scroll.reveal-right{transform:translate3d(24px,0,0)}
+  .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+  .journeyGrid a{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .journeyGrid a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #12344f16;border-color:#b8d1e3}
+  .contactLauncher{transition:transform .2s ease,box-shadow .2s ease}
+  .contactLauncher:hover{transform:scale(1.06);box-shadow:0 8px 24px #102f494a}
+}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -162,6 +175,26 @@ function showRelay(which){
  document.getElementById('timeBtn').setAttribute('aria-pressed',String(isTime));
  document.getElementById('tempBtn').setAttribute('aria-pressed',String(!isTime));
 }
+
+/* Reveal content gently as the visitor scrolls */
+(function(){
+  const targets=document.querySelectorAll('.journeyNav,.journey-section,#inspection,.alert');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  targets.forEach((el,index)=>{
+    el.classList.add('reveal-on-scroll');
+    if(index%2===0) el.classList.add('reveal-left');
+    else el.classList.add('reveal-right');
+  });
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>observer.observe(el));
+})();
 </script>
 </body>
 </html>
