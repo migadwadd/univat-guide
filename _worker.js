@@ -19,12 +19,13 @@ const html = `<!doctype html>
     .icon {
       width: 76px; height: 76px; margin: 0 auto 28px; display: grid; place-items: center;
       border: 1px solid rgba(148,163,184,.24); border-radius: 24px;
-      background: rgba(30,41,59,.72); color: #cbd5e1;
+      background: rgba(30,41,59,.72); color: #fbbf24;
       box-shadow: 0 18px 55px rgba(0,0,0,.22);
     }
     .code { margin: 0 0 14px; color: #94a3b8; font-size: 13px; font-weight: 700; letter-spacing: .22em; }
     h1 { margin: 0; color: #f8fafc; font-size: clamp(30px, 6vw, 46px); line-height: 1.12; letter-spacing: -.04em; }
-    .lead { margin: 22px auto 0; color: #cbd5e1; font-size: clamp(17px, 3vw, 20px); line-height: 1.55; }
+    .payment { margin: 22px auto 0; color: #fbbf24; font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: .02em; }
+    .lead { margin: 15px auto 0; color: #cbd5e1; font-size: clamp(16px, 3vw, 19px); line-height: 1.6; }
     .detail { max-width: 470px; margin: 12px auto 0; color: #94a3b8; font-size: 15px; line-height: 1.75; }
     .rule { width: 48px; height: 3px; margin: 34px auto 0; border-radius: 9px; background: #64748b; opacity: .8; }
     @media (max-width: 480px) { main { padding: 42px 8px; } .icon { width: 68px; height: 68px; border-radius: 21px; } }
@@ -34,14 +35,14 @@ const html = `<!doctype html>
   <main>
     <div class="icon" aria-hidden="true">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="9"/>
-        <path d="M4.5 4.5 3 3"/>
+        <path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
       </svg>
     </div>
     <p class="code">ERROR 503</p>
     <h1>Service Temporarily Unavailable</h1>
-    <p class="lead">We're currently performing maintenance.</p>
-    <p class="detail">Our website is temporarily unavailable while we make improvements. Please check back later.</p>
+    <p class="payment">Payment Required</p>
+    <p class="lead">Your website service is currently suspended due to an outstanding payment.</p>
+    <p class="detail">Please complete the required payment to restore access to this service. Contact your service provider if you need assistance.</p>
     <div class="rule"></div>
   </main>
 </body>
